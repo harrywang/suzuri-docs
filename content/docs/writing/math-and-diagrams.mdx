@@ -62,6 +62,12 @@ That block draws as:
 Nodes get accent colors even when the source specifies none. As with math,
 moving the cursor into the block reveals the source.
 
+### Zooming into a diagram
+
+A diagram is drawn at its natural size, and one wider than the note scrolls sideways. To zoom it in place, hold <kbd>Cmd</kbd> (<kbd>Ctrl</kbd> on Windows and Linux) and scroll over it. A **Zoom** readout appears in the diagram's corner while it is zoomed; click its reset button to return to the natural size. Zooming out stops when the diagram fits the note's width.
+
+For a large diagram, hover over it and click **Open Diagram in New Tab** (the expand icon under the copy button). The diagram opens as a sharp image in the image viewer, where you can pinch or <kbd>Cmd</kbd>+scroll to zoom, drag to pan, and use the image viewer's shortcuts: <kbd>Cmd</kbd>+<kbd>=</kbd> and <kbd>Cmd</kbd>+<kbd>-</kbd> zoom, <kbd>Cmd</kbd>+<kbd>0</kbd> resets, and <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>0</kbd> fits the window (<kbd>Ctrl</kbd> on Windows and Linux). The tab is a picture of the diagram when you opened it: after editing the diagram, click the button again and the open tab updates.
+
 <Callout title="Both are plain text on disk">
 Math and diagrams are ordinary markdown — `$$` and a fenced code block.
 GitHub, Obsidian, and Pandoc all read the same file; Suzuri just draws it.
