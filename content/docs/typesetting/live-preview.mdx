@@ -1,10 +1,10 @@
 ---
-title: Typst & LaTeX Preview
+title: Typst, LaTeX & Quarto Preview
 description: Write in one pane, watch the PDF update in the other — a second after you stop typing.
 icon: Columns2
 ---
 
-Open a `.typ` or `.tex` file and press the **Preview** button in the toolbar,
+Open a `.typ`, `.tex` or `.qmd` file and press the **Preview** button in the toolbar,
 or run `typeset preview: open live preview` from the command palette. Suzuri
 compiles the file and opens the resulting PDF in a split.
 
@@ -21,7 +21,7 @@ buffer and the PDF updates only when you press <kbd>Cmd</kbd>+<kbd>S</kbd>.
 </Callout>
 
 <Callout title="Start it from the project panel too">
-Right-click a `.typ` or `.tex` file in the project panel and choose the
+Right-click a `.typ`, `.tex` or `.qmd` file in the project panel and choose the
 preview entry.
 </Callout>
 
@@ -31,6 +31,7 @@ preview entry.
 | --- | --- | --- |
 | `.typ` | `typst` | PDF in a split |
 | `.tex` | The engine `latex_engine` selects, `latexmk` by default | PDF in a split |
+| `.qmd` | `quarto render`, through Typst or LaTeX — see [Quarto](/typesetting/quarto) | PDF in a split |
 | `.html`, `.htm` | — | Opens in your system browser |
 
 HTML goes to a browser on purpose: there is no webview in the editor's UI
@@ -47,6 +48,8 @@ unannounced:
 - **LaTeX** — [TinyTeX](https://github.com/rstudio/tinytex), a prebuilt,
   relocatable TeX Live. Packages a document needs and TinyTeX lacks are
   installed on demand as you hit them.
+- **Quarto** — the Quarto CLI, plus TinyTeX for a document that asks for
+  `format: pdf`. See [Quarto](/typesetting/quarto).
 
 A compiler already on your `PATH` always wins, so an existing MacTeX or TeX
 Live installation is used as-is.

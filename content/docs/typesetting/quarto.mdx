@@ -1,0 +1,68 @@
+---
+title: Quarto
+description: Write Quarto documents with live preview, and watch the rendered PDF update beside them.
+icon: FlaskConical
+---
+
+Suzuri opens [Quarto](https://quarto.org) documents (`.qmd`) as notes, and previews them as a PDF that re-renders each time you save, the way the [Typst and LaTeX preview](/typesetting/live-preview) does.
+
+## Writing
+
+A `.qmd` file opens with [live preview](/writing/live-preview), like any note:
+
+- `[@key]` and `@key` citations render as chips from your project's `.bib` files. See [Citations](/writing/citations).
+- Quarto cross-references stay as you wrote them, since Quarto resolves them when it renders: `@fig-…`, `@tbl-…`, `@sec-…`, `@eq-…` and Quarto's [other kinds](https://quarto.org/docs/authoring/cross-references.html), including a capitalized one that opens a sentence, such as `@Fig-plot`. They are never flagged as unresolved citations.
+- [Wikilinks](/writing/wikilinks) reach `.qmd` files, and those files appear in the [local graph](/writing/local-graph). A bare `[[analysis]]` still prefers `analysis.md` when both files exist; write `[[analysis.qmd]]` to link the Quarto document.
+
+Quarto callouts (`::: {.callout-note}`) and attributes such as `{#sec-intro}` show as source for now.
+
+## Previewing the PDF
+
+Press the **Preview** button in the toolbar, run `typeset preview: open live preview` from the command palette, or right-click the file in the project panel. Suzuri runs `quarto render`, opens the PDF in a split, and renders again every time you save. "Rendering with Quarto…" shows while it works. A save that lands during a render is picked up once that render finishes, so the PDF always ends on your last edit.
+
+<Callout title="Your code runs on every save" type="warn">
+Each render runs the document's Python and R chunks, as Quarto's own `quarto preview` does. With [autosave](/writing/live-preview#autosave) on, that is every pause in typing, so a slow analysis makes a slow preview. Quarto's [`freeze` option](https://quarto.org/docs/projects/code-execution.html#freeze) caches chunk results between renders.
+</Callout>
+
+### Which PDF route a document takes
+
+The preview shows PDFs, and Quarto's own default format is HTML, so the front matter decides the route:
+
+| Front matter | Renders through | Needs |
+| --- | --- | --- |
+| No `format:`, or a non-PDF format such as `html` | Typst, which Quarto bundles | Nothing else |
+| `format: typst` | Typst | Nothing else |
+| `format: pdf`, or a journal format such as `acm-pdf` | LaTeX | A TeX distribution |
+
+In a `format:` map listing several formats, the first PDF format wins. The PDF opens wherever Quarto writes it: beside the source, or in your project's `output-dir`.
+
+## If you don't have Quarto
+
+A `quarto` already on your `PATH` is used as is. Otherwise the first preview *offers* to download the Quarto CLI (about 225 MB on macOS, 135 MB on Linux and Windows) into Suzuri's data folder. Nothing downloads when you open a `.qmd` file, and nothing Quarto-related ships with Suzuri.
+
+For a `format: pdf` document on a machine with no TeX, the offer includes [TinyTeX](https://github.com/rstudio/tinytex) as well, the same managed TeX Live the LaTeX preview uses. Quarto installs any LaTeX packages it is missing into it on the first render, so that render takes longer.
+
+## Python and R chunks
+
+Quarto runs Python chunks through Jupyter and R chunks through your R installation. When the Python it finds has no Jupyter, the render fails with "Jupyter is not available in this Python installation". Install `jupyter` into the environment you want, and point Quarto at it with the `QUARTO_PYTHON` environment variable ([Quarto's Python setup](https://quarto.org/docs/computations/python.html#installation)).
+
+## Errors
+
+A failed render shows a toast with Quarto's own reason, not its progress output. Ones you are likely to meet:
+
+| Message | Fix |
+| --- | --- |
+| `cannot reference heading without numbering` | Add `number-sections: true` to the front matter. `@sec-…` references need numbered sections. |
+| `citation key … is not present in the bibliography` | Add the entry or fix the key. Through Typst, an unknown citation fails the whole render; live preview flags unknown keys in red before you get that far. |
+| No TeX installation was detected | The document asks for `format: pdf`. Accept the TeX Live offer, or switch to `format: typst`. |
+
+## Checkboxes in Typst PDFs
+
+A task list (`- [ ]`) prints each box as a "?" glyph in Quarto's Typst output. Pandoc writes the boxes as ☐ and ☒, which the default font lacks. Typst's built-in DejaVu Sans Mono has them; add this to the front matter:
+
+```yaml
+format:
+  typst:
+    include-in-header:
+      text: '#show regex("[☐☒]"): set text(font: "DejaVu Sans Mono")'
+```
