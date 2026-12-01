@@ -14,7 +14,23 @@ A `.qmd` file opens with [live preview](/writing/live-preview), like any note:
 - Quarto cross-references stay as you wrote them, since Quarto resolves them when it renders: `@fig-…`, `@tbl-…`, `@sec-…`, `@eq-…` and Quarto's [other kinds](https://quarto.org/docs/authoring/cross-references.html), including a capitalized one that opens a sentence, such as `@Fig-plot`. They are never flagged as unresolved citations.
 - [Wikilinks](/writing/wikilinks) reach `.qmd` files, and those files appear in the [local graph](/writing/local-graph). A bare `[[analysis]]` still prefers `analysis.md` when both files exist; write `[[analysis.qmd]]` to link the Quarto document.
 
-Quarto callouts (`::: {.callout-note}`) and attributes such as `{#sec-intro}` show as source for now.
+### Callouts and attributes
+
+Quarto [callouts](https://quarto.org/docs/authoring/callouts.html) render as cards in the editor, titled and colored the way Quarto renders them:
+
+```markdown
+::: {.callout-tip title="Grind slowly"}
+Fast grinding heats the stone.
+:::
+```
+
+- The title comes from `title="…"`, else from a heading that opens the callout, else from its type: Note, Tip, Warning, Caution or Important.
+- `collapse="true"` starts the card folded; click its title to open it.
+- Click into a card to edit its source.
+
+Attribute blocks are hidden until your cursor reaches them, the way live preview hides other syntax: `{#sec-intro}` after a heading, `{#tbl-ratios}` after a table caption, `{width=50%}` after an image, `{.smallcaps}` after a span. Braces that are not attributes, such as `\frac{a}{b}` in math, stay.
+
+These apply only to `.qmd` files. In a `.md` note, `:::` and `{#…}` are ordinary text.
 
 ## Previewing the PDF
 
