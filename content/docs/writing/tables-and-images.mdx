@@ -79,9 +79,30 @@ widget. Press it again to go back to the rendered form.
 Live preview also replaces:
 
 - **Horizontal rules** — drawn as a rule rather than three dashes
-- **Frontmatter** — collapsed into a compact block at the top of the note
+- **Frontmatter** — shown as a [Properties card](#frontmatter-properties) at
+  the top of the note
 - **Task lists** — `- [ ]` and `- [x]` become clickable checkboxes
 - **Mermaid diagrams** and **math blocks** — see
   [Math & Diagrams](/writing/math-and-diagrams)
 - **Embeds** — `![[Another note]]` pulls that note's content inline; see
   [Wikilinks](/writing/wikilinks)
+
+## Frontmatter properties
+
+YAML frontmatter at the top of a note renders as a Properties card: one row per property, with the key on the left and its value on the right.
+
+- **Text and numbers** are edited in place: click the value, type, and press <kbd>Enter</kbd>.
+- **`true` and `false`** show as a checkbox.
+- **Lists**, written as a block list or an inline `[a, b]` array, show as pills.
+- **Nested values** show as pills too, one per child:
+
+  ```yaml
+  period:
+    start: "2026-03"
+    end: "2026-09"
+  ```
+
+  reads `start: 2026-03` `end: 2026-09`. A child that nests further shows as `key: …`.
+- **+ Add property** adds a row: type the key, then its value.
+
+Lists and nested values are edited as YAML: click the row to open the source, or use the card's `</>` button to see all of it.
