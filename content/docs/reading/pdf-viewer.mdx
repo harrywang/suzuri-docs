@@ -11,6 +11,8 @@ the draft you just compiled, the figure you're checking.
 - **Continuous scroll** through the whole document, not a page at a time
 - **Real text selection** — glyph-accurate, so copied text is the document's
   text, not OCR
+- **Find** with <kbd>Cmd</kbd>+<kbd>F</kbd>: every match is highlighted on
+  the page, and the search bar steps through them across the document
 - **Zoom**, fit-to-width, and actual size
 - **Links work**: web and email links open in your browser, and citations,
   footnotes, and cross-references jump to their place in the document. Links
@@ -42,6 +44,27 @@ old screen in view, so you don't lose your place.
 **Go to page** puts the cursor in the page number at the top left: type a
 number and press <kbd>Enter</kbd>, or <kbd>Esc</kbd> to leave it. While you
 type there, these keys go to the box, not the document.
+
+### Finding text
+
+<kbd>Cmd</kbd>+<kbd>F</kbd> (<kbd>Ctrl</kbd>+<kbd>F</kbd> on Windows and
+Linux) opens the same search bar as in a note. Every match is highlighted and
+the bar shows how many there are. <kbd>Enter</kbd> and
+<kbd>Shift</kbd>+<kbd>Enter</kbd> (or <kbd>Cmd</kbd>+<kbd>G</kbd> and
+<kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>G</kbd>) go to the next and previous
+match, scrolling to it, and panning to it when you are zoomed in. The
+case-sensitive, whole-word and regex toggles work as they do in a note.
+
+Search starts from where you are reading. Select some text first and it
+becomes the query.
+
+Search covers the text the PDF carries, the same text
+<kbd>Cmd</kbd>+<kbd>C</kbd> copies, so a scanned page with no text layer has
+nothing to find. A word split by a hyphen at the end of a line is found only
+as it is printed (`hyphen- ation`), and a match never runs from one page onto
+the next. A large PDF reads its text in the background as it opens; a search
+started before that finishes covers the pages read so far and fills in the
+rest when it is done.
 
 ### Zoom and copy
 
