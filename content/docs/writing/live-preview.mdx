@@ -111,6 +111,30 @@ menu is greyed out everywhere else. <kbd>Cmd</kbd>+<kbd>B</kbd> and
 <kbd>Ctrl</kbd>+<kbd>B</kbd> and <kbd>Ctrl</kbd>+<kbd>I</kbd>, except in Vim's
 normal mode, where those keys stay Vim motions.
 
+## Quotes and lists
+
+<kbd>Enter</kbd> keeps you in the block you are writing. In a list, the new
+line starts the next item. In a block quote or callout, it repeats the `>`
+markers, and a list inside the quote continues as a list item:
+
+| At the end of | <kbd>Enter</kbd> starts |
+| --- | --- |
+| `> [!NOTE]` or `> Some text` | `> ` |
+| `> > Nested quote` | `> > ` |
+| `> - Item` | `> - ` |
+| `> 9. Item` | `> 10. ` |
+| `> - [x] Done` | `> - [ ] ` |
+
+To leave, press <kbd>Enter</kbd> on an empty line. On an empty `> - ` it
+drops the bullet and stays in the quote; on an empty `> ` it leaves one level
+of the quote. Leaving the outermost level adds a blank line first, because in
+markdown a line directly under a quote still belongs to it. An empty `>` line
+with more quoted lines below it stays in the quote, so a callout is not split
+in two.
+
+A `>` at the start of a line inside a code block, such as a shell prompt, is
+left alone. To stop lists continuing, set `extend_list_on_newline` to `false`.
+
 ## Word count
 
 A markdown note shows its word count in the status bar, and with text
