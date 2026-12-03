@@ -145,6 +145,22 @@ setting: each is turned on from **Document → Sync**.
 
 Both are also on the **Suzuri** page of the settings window.
 
+## `pdf_viewer`
+
+How the [PDF viewer](/reading/pdf-viewer) shows pages.
+
+```json title="settings.json"
+{
+  "pdf_viewer": {
+    "dark_pages": false
+  }
+}
+```
+
+| Key | Default | What it does |
+| --- | --- | --- |
+| `dark_pages` | `false` | Recolor pages to match the theme while a dark theme is active. See [Dark pages](/reading/pdf-viewer#dark-pages). |
+
 ## `typeset_preview`
 
 Which engine compiles `.tex` files for
