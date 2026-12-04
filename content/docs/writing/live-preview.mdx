@@ -198,3 +198,14 @@ Changes then stay in the buffer until you press <kbd>Cmd</kbd>+<kbd>S</kbd>
 `"on_focus_change"` saves when you leave the file, and `"on_window_change"`
 saves when you leave the Suzuri window. Autosave is one setting for every
 file; it cannot be set per language or per project.
+
+### When a file changes on disk
+
+If an agent or another app rewrites a file you have open, Suzuri shows the new
+version. If you have unsaved edits in that file, Suzuri stops saving it and asks
+what to do:
+
+- **Reload from Disk** takes the new version and discards your edits.
+- **Overwrite with My Version** keeps your edits and replaces the file.
+
+This works the same way for notes and Jupyter notebooks.
