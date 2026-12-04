@@ -1,0 +1,236 @@
+---
+title: Research Development Environment (RDE)
+description: Use Suzuri as an RDE. Take a research idea to a draft paper in one folder, with an AI agent doing the drafting and you making the decisions.
+icon: FlaskConical
+---
+
+You start with a one-paragraph idea and a dataset. By the end, the same folder holds a literature review with its PDFs, a notebook with the analysis, and a draft paper. Each step has a prompt to paste into the agent panel and something for you to decide.
+
+<Callout type="warn" title="The data are simulated">
+The company and every number are made up, so you can check your results against the true answers. Nothing here is evidence about real workers.
+</Callout>
+
+## The study
+
+A consulting firm gives its analysts an AI assistant, some teams earlier than others. Do they get faster while their ideas get narrower?
+
+| | Hypothesis |
+| --- | --- |
+| H1 | AI access increases the number of reports |
+| H2 | AI access lowers the novelty of reports |
+| H3 | H2 happens because analysts consult fewer sources |
+| H4 | The drop in sources is smaller for analysts who habitually question AI output |
+| H5 | Less experienced analysts gain more output |
+
+## Set up
+
+1. [Install Suzuri](/installation) and [uv](https://docs.astral.sh/uv/).
+2. Download the <a href="/downloads/suzuri-tutorial.zip" download>starter folder</a>, unzip it, and open it in Suzuri.
+3. In Suzuri's terminal, run `uv sync`. This installs the Python packages the notebook needs.
+4. Open the agent panel and start a thread with an agent that can search the web.
+
+<Files>
+  <Folder name="suzuri-tutorial" defaultOpen>
+    <File name="idea.md" />
+    <File name="codebook.md" />
+    <Folder name="data" />
+    <Folder name="refs" />
+  </Folder>
+</Files>
+
+After each prompt, review the agent's edits and keep or reject them before you go on.
+
+## 1. Define
+
+Open `idea.md`. It renders as you read and shows its source where you put the cursor ([live preview](/writing/live-preview)). Change the idea if you like. To cite a paper from your own library, press <kbd>Cmd</kbd>+<kbd>Alt</kbd>+<kbd>C</kbd> ([Zotero setup](/writing/zotero)).
+
+```text title="Prompt"
+Read idea.md. Don't rewrite it. Ask me the five questions a skeptical
+reviewer would ask about the question and the hypotheses.
+```
+
+**You decide:** which questions change your idea.
+
+## 2. Review the literature
+
+### Find papers and download PDFs
+
+```text title="Prompt"
+Read idea.md and find 10 papers that matter for these hypotheses. Include at
+least three whose findings go against them. Confirm that each paper exists
+on its DOI or arXiv page.
+If there is a free, legal PDF (publisher open access, arXiv, or the author's
+own page), save it as refs/<citation key>.pdf and check that it opens and is
+the right paper. If a site blocks the download, don't work around it.
+Add every paper to refs/refs.bib, using the same key style as the entries
+already there. Then write notes/papers.md: a table with the citation as
+[@key], the hypothesis it bears on, whether it supports or challenges it,
+and either "PDF saved", "preprint saved", or the link where I can get it
+through my library.
+```
+
+Add the PDFs the agent couldn't get yourself, as `refs/<citation key>.pdf`.
+
+### Write the review
+
+```text title="Prompt"
+Read the PDFs in refs/. Write notes/literature-review.md, about 500 words,
+organized by hypothesis rather than paper by paper. Cite as [@key, p. N],
+with the page where the claim appears. Use only papers whose PDF you have
+read. End with a References heading.
+```
+
+### Question it
+
+```text title="Prompt"
+Act as a critic of notes/literature-review.md. What is missing? What
+assumptions are baked in? What would contradict it? Add your answers to the
+end of the note as a callout. Don't change the review itself.
+```
+
+**You decide:** whether the claims hold. Put the cursor on a citation and press <kbd>Cmd</kbd>+<kbd>Alt</kbd>+<kbd>O</kbd> to open its PDF beside the note. Check three claims against the cited page.
+
+## 3. Analyze the data
+
+### Generate the analysis
+
+```text title="Prompt"
+Read idea.md and codebook.md, then test the five hypotheses with the files
+in data/. Put the analysis in analysis/analysis.ipynb, with a short
+explanation before each step, regression tables, and charts. Run the
+notebook from top to bottom so its outputs are saved. Save the figures to
+paper/figures/ and say "simulated data" on each one.
+Then give me one row per hypothesis (estimate, uncertainty, supported or
+not), the choices I should check, and any problems you found in the data.
+```
+
+Open the notebook in Suzuri to read it and rerun cells.
+
+### Interrogate it
+
+```text title="Prompt"
+Assume one of these five conclusions is wrong. Which is most likely, and
+what test would show it? Then check whether the order in which teams got AI
+could bias the H1 estimate, and run a method that allows for it. Add both to
+the notebook as new sections. Keep the original results.
+```
+
+### Verify it on new data
+
+Download the <a href="/downloads/second-company.zip" download>second company's data</a> and unzip it into the project folder, so that it sits in `data-replication/`.
+
+```text title="Prompt"
+Run exactly the same analysis on data-replication/. Don't change any
+choices. Show the two sets of results side by side and tell me which
+conclusions hold.
+```
+
+**You decide:** which conclusions you are willing to put your name on.
+
+<Accordions>
+<Accordion title="Check your conclusions (spoilers)">
+
+| | True effect |
+| --- | --- |
+| H1 | Output rises about 21% on average. A standard two-way fixed-effects regression gives about 17%, because teams started at different times and the effect grows. |
+| H2 | Novelty falls by about 4 points out of 100. |
+| H3 | Most of that fall comes from using fewer sources. |
+| H4 | Questioning AI output does limit the drop in sources. |
+| H5 | None. In the first company, more experienced analysts may seem to gain more. That is chance, and it disappears in the second company. |
+
+The data also have duplicated rows, missing scores, and a survey item worded the opposite way from the others. Did the agent catch them?
+
+</Accordion>
+</Accordions>
+
+## 4. Write the paper
+
+### Get the journal's requirements
+
+Replace MIS Quarterly with your journal.
+
+```text title="Prompt"
+I'm submitting to MIS Quarterly. Open its author guidelines and write
+paper/journal-format.md: a checklist of every format requirement (file type,
+length, fonts, spacing, headings, tables and figures, references,
+anonymity), each with the link it came from. If you can't open the page, ask
+me to paste it. Don't guess. Save the journal's citation style from
+https://www.zotero.org/styles in styles/. If that file only points to a
+parent style, save the parent beside it too.
+```
+
+### Write the draft
+
+Choose the source your journal accepts.
+
+<Tabs items={['Markdown to Word', 'LaTeX', 'Typst']}>
+
+<Tab value="Markdown to Word">
+
+For journals that want a Word file. You write in Markdown, and the Word file is made from it.
+
+```text title="Prompt"
+Draft paper/paper.md from idea.md, notes/literature-review.md and the
+notebook, following paper/journal-format.md. Take every number from the
+notebook's saved output. Cite as [@key], and set csl in the frontmatter to
+the journal's style file. Say in the title and abstract that the data are
+simulated. Leave the Discussion section empty: I will write it.
+```
+
+Choose **File → Export → Word**. The citations come out in the journal's style ([Export](/writing/export)). Then have the agent apply the rest of the rules:
+
+```text title="Prompt"
+Write paper/format_word.py, a script that applies the rules in
+paper/journal-format.md to paper/paper.docx and saves the result as
+paper/paper-submission.docx. Run it. Then go through the checklist and tell
+me which rules are met, which aren't, and which I must check by eye in Word.
+```
+
+When you change the draft, export it and run the script again. Edits made in the Word file don't go back to the Markdown.
+
+</Tab>
+
+<Tab value="LaTeX">
+
+For journals with a LaTeX template.
+
+```text title="Prompt"
+Save the journal's LaTeX template in paper/, or ask me for it if you can't
+download it. Draft paper/paper.tex with that template from idea.md,
+notes/literature-review.md and the notebook, following
+paper/journal-format.md. Take every number from the notebook's saved output.
+Cite from ../refs/refs.bib. Say in the title and abstract that the data are
+simulated. Leave the Discussion section empty: I will write it.
+```
+
+Open `paper.tex` and press **Preview**. The PDF opens beside it and updates as you type ([LaTeX and Typst preview](/typesetting/live-preview)).
+
+</Tab>
+
+<Tab value="Typst">
+
+For working papers and preprints. Few journals accept Typst files.
+
+```text title="Prompt"
+Draft paper/paper.typ from idea.md, notes/literature-review.md and the
+notebook. Take every number from the notebook's saved output. Cite from
+../refs/refs.bib. Say in the title and abstract that the data are simulated.
+Leave the Discussion section empty: I will write it.
+```
+
+Open `paper.typ` and press **Preview** to see the PDF beside it.
+
+</Tab>
+
+</Tabs>
+
+**You decide:** what the results mean. Write the Discussion yourself.
+
+## 5. Own it
+
+```text title="Prompt"
+List every claim in the draft in paper/ with the file, notebook cell or page
+that supports it. Mark the ones with no support.
+```
+
+Fix or delete every claim on the list that has no support.
