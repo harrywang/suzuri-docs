@@ -1,0 +1,24 @@
+# The experiment
+
+**The experiment and its data are simulated.**
+
+320 designers each made a poster from the same brief: 160 novices and 160 experts. They worked in two stages, first coming up with ideas and then making the final design. A random half could use an AI image tool for the ideas. Separately, a random half could use it for the final design.
+
+## designers.csv
+One row per designer.
+- `expertise`: novice or expert
+- `ai_use_before`: hours a week spent using AI tools before the study
+- `ai_for_ideas`, `ai_for_design`: 1 if the designer could use AI in that stage
+- `minutes_ideas`, `minutes_design`: time spent on each stage
+
+Survey after the final design, from 1 (strongly disagree) to 7 (strongly agree):
+
+| Item | Wording |
+| --- | --- |
+| dis1 | The tools I used interrupted my usual way of working. |
+| dis2 | I had to change how I normally make a design. |
+| dis3 | I could work the way I normally do. |
+| dis4 | I kept stopping to fix what the tools produced. |
+
+## ratings.csv
+Three judges rated every designer's ideas and final design without knowing who used AI. One row per designer, stage and judge, with `novelty`, `relevance` and `complexity` from 1 to 7.
